@@ -1,0 +1,126 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    background: #222;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo img {
+    height: 50px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li {
+    display: inline;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    transition: background 0.3s;
+}
+
+.nav-links a:hover {
+    background: #555;
+    border-radius: 5px;
+}
+
+/* Hero */
+.hero {
+   
+    text-align: center;
+    padding: 50px 20px;
+    background: url('../images/fotito.jpg')no-repeat center center/cover;
+    color: white;
+    text-shadow: 1px 1px 3px black;
+}
+
+/* Fotos */
+.fotos {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.galeria {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.galeria img {
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Mapa */
+.mapa {
+    padding: 40px 20px;
+    text-align: center;
+}
+iframe{
+    border-radius: 10px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.3);
+    
+}
+
+/* Kit */
+.kit {
+    background: #eee;
+    padding: 30px 20px;
+}
+
+.kit ul {
+    list-style: square;
+    margin-left: 20px;
+}
+
+/* Auspiciantes */
+.auspiciantes {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.logos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logos img {
+    height: 80px;
+}
+
+/* Footer */
+.footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.footer a {
+    color: #4CAF50;
+    text-decoration: none;
+}
