@@ -1,87 +1,52 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Evento MTB</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+{% block title %}Evento MTB{% endblock %}
 
-<body>
+{% block content %}
 
+<header class="hero">
+    <h1>Evento MTB 2025</h1>
+    <p>Ciudad de Tandil, Buenos Aires - 24 de Octubre de 2025 - 8:00 AM</p>
+</header>
 
-    <nav class="navbar">
-        <div class="logo">
-            <a href="{{ url_for('index') }}">
-                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo Evento">
-            </a>
-        </div>
-        <ul class="nav-links">
-            <li><a href="{{ url_for('index') }}">Inicio</a></li>
-            <li><a href="{{ url_for('registration') }}">Inscripción</a></li>
-            <li><a href="https://fcb-00416-00999011.tiiny.site/">Reglamento</a></li>
-        </ul>
-    </nav>
+<section class="fotos">
+    <h2>Galería del Evento</h2>
+    <div class="galeria">
+        <img src="{{ url_for('static', filename='images/foto1.jpeg') }}" alt="Foto MTB 1">
+        <img src="{{ url_for('static', filename='images/foto2.jpeg') }}" alt="Foto MTB 2">
+        <img src="{{ url_for('static', filename='images/foto3.jpg') }}" alt="Foto MTB 3">
+    </div>
+</section>
 
-    
-    <header class="hero">
-        <h1>Evento MTB 2025</h1>
-        <p>Introducción al Desarrollo de Software - Curso Lanzillotta - Facultad de Ingeniería, UBA</p>
-        <p>Ciudad de Tandil, Buenos Aires - 24 de Octubre de 2025 - 8:00 AM</p>
-    </header>
+<section class="mapa">
+    <h2>Recorrido de la carrera </h2>
+    <h3>(Y puntos de hidratación)</h3>
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m58!1m12!1m3!1d25390.977446903264!2d-59.17818770217027!3d-37.29816307149848!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m43!3e0!4m5!1s0x9591219006ecf21d%3A0x1f23cbd934faac4b!2sTandil%2C%20Provincia%20de%20Buenos%20Aires!3m2!1d-37.297543!2d-59.1840203!4m3!3m2!1d-37.321544599999996!2d-59.192435599999996!4m3!3m2!1d-37.3834959!2d-59.1979288!4m3!3m2!1d-37.421678199999995!2d-59.184539199999996!4m3!3m2!1d-37.394952599999996!2d-59.096305199999996!4m3!3m2!1d-37.36085!2d-59.016310999999995!4m3!3m2!1d-37.3431105!2d-59.0547632!4m3!3m2!1d-37.3234557!2d-59.0980218!4m3!3m2!1d-37.2895937!2d-59.1484903!4m3!3m2!1d-37.2972155!2d-59.183818699999996!5e0!3m2!1ses-419!2sar!4v1759189506000!5m2!1ses-419!2sar"
+        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
 
-    
-    <section class="fotos">
-        <h2>Galería del Evento</h2>
-        <div class="galeria">
-            <img src="{{ url_for('static', filename='images/foto1.jpeg') }}" alt="Foto MTB 1">
-            <img src="{{ url_for('static', filename='images/foto2.jpeg') }}" alt="Foto MTB 2">
-            <img src="{{ url_for('static', filename='images/foto3.jpg') }}" alt="Foto MTB 3">
-        </div>
-    </section>
+    <p>Punto de salida y llegada: rotonda Sta Cruz</p>
+    <p>Puntos de hidratación: Marcados en el mapa</p>
+</section>
 
-    
-    <section class="mapa">
-        <h2>Recorrido de la carrera </h2>
-        <h3>(Y puntos de hidratacion)</h3>
-        <iframe
-            src="https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d3173.8556969259066!2d-59.18511385211712!3d-37.2985537166889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m3!3m2!1d-37.2974403!2d-59.1841958!4m3!3m2!1d-37.348403999999995!2d-59.1986202!4m3!3m2!1d-37.3618776!2d-59.0165655!4m5!1s0x9591219006ecf21d%3A0x1f23cbd934faac4b!2sTandil!3m2!1d-37.297543!2d-59.1840203!5e0!3m2!1ses-419!2sar!4v1759103100011!5m2!1ses-419!2sar"
-            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
+<section class="kit">
+    <h2>Kit de Carrera</h2>
+    <ul>
+        <li>Remera oficial del evento</li>
+        <li>Dorsal con número</li>
+        <li>Medalla finisher</li>
+        <li>Bebida isotónica</li>
+    </ul>
+</section>
 
-        <p>Punto de salida y llegada: rotonda Sta Cruz</p>
-        <p>Puntos de hidratación: Marcados en el mapa</p>
-    </section>
+<section class="auspiciantes">
+    <h2>Auspiciantes</h2>
+    <div class="logos">
+        <img src="{{ url_for('static', filename='images/sponsor1.png') }}" alt="Sponsor 1">
+        <img src="{{ url_for('static', filename='images/sponsor2.png') }}" alt="Sponsor 2">
+        <img src="{{ url_for('static', filename='images/sponsor3.jpg') }}" alt="Sponsor 3">
+    </div>
+</section>
 
-    <!-- Kit de carrera -->
-    <section class="kit">
-        <h2>Kit de Carrera</h2>
-        <ul>
-            <li>Remera oficial del evento</li>
-            <li>Dorsal con número</li>
-            <li>Medalla finisher</li>
-            <li>Bebida isotónica</li>
-        </ul>
-    </section>
-
-    <!-- Auspiciantes -->
-    <section class="auspiciantes">
-        <h2>Auspiciantes</h2>
-        <div class="logos">
-            <img src="{{ url_for('static', filename='images/sponsor1.png') }}" alt="Sponsor 1">
-            <img src="{{ url_for('static', filename='images/sponsor2.png') }}" alt="Sponsor 2">
-            <img src="{{ url_for('static', filename='images/sponsor3.jpg') }}" alt="Sponsor 3">
-        </div>
-    </section>
-
-
-    <footer class="footer">
-        <p>Contacto:</p>
-        <p>WhatsApp: <a href="https://wa.me/5491112345678" target="_blank">+54 9 11 1234-5678</a></p>
-        <p>Email: <a href="mailto:evento.mtb@gmail.com">evento.mtb@gmail.com</a></p>
-        <p>&copy; 2025 Evento MTB | Todos los derechos reservados</p>
-    </footer>
-
-</body>
-
-</html>
+{% endblock %}

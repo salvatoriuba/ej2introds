@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Evento MTB{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+   
+    <nav class="navbar">
+        <div class="logo">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo Evento">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">Inicio</a></li>
+            <li><a href="{{ url_for('registration') }}">Inscripción</a></li>
+            <li><a href="https://fcb-00416-00999011.tiiny.site/" target="_blank">Reglamento</a></li>
+        </ul>
+    </nav>
+
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    
+    <footer class="footer">
+        <p>Contacto:</p>
+        <p>WhatsApp: <a href="https://wa.me/5491112345678" target="_blank">+54 9 11 1234-5678</a></p>
+        <p>Email: <a href="mailto:evento.mtb@gmail.com">evento.mtb@gmail.com</a></p>
+        <p>&copy; 2025 Evento MTB | Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html>
