@@ -1,14 +1,51 @@
-from flask import Flask, render_template, request,redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, flash
+from flask_mail import Mail, Message
+import os
 
 app = Flask(__name__)
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
+app.config['MAIL_USERNAME'] = 'tu-email@gmail.com'
+app.config['MAIL_PASSWORD'] = 'tu-password-o-app-password'
+app.config['MAIL_DEFAULT_SENDER'] = 'tu-email@gmail.com'
+
+mail = Mail(app)
 
 @app.route('/')
 def index():
     
     return render_template("index.html")
 
-@app.route('/registration')
+@app.route('/registration', methods=['GET', 'POST'])
 def registration():
+    if request.method == "POST":
+        nombre = request.form.get("nombre")
+        email = request.form.get("email")
+        dni = request.form.get("dni")
+        modalidad = request.form.get("modalidad")
+
+       
+        body = f"""
+        Nueva inscripción recibida:
+
+        Nombre: {nombre}
+        Email: {email}
+        DNI: {dni}
+        Modalidad: {modalidad}
+        """
+
+        
+        msg = Message(
+            subject=f"Inscripción MTB - {nombre}",
+            recipients=["evento.mtb@gmail.com"],  # destinatario
+            body=body,
+            reply_to=email
+        )
+        mail.send(msg)
+
+        flash("Inscripción enviada con éxito 🎉", "success")
+        return redirect(url_for("registration"))
     return render_template("registration.html")
 
 
